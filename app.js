@@ -36,7 +36,9 @@ const COLORS = ["#138b75", "#7758c7", "#df5a5a", "#efa62f"];
 const LIGHT_COLORS = ["#bdebdc", "#d9cdf7", "#ffd0ca", "#ffe3a1"];
 const CATEGORIES = ["A", "B", "C", "D"];
 
-const state = { lang: "ms", grade: 4, mode: "build", activity: "pictograph", tool: null, teacherData: [4, 7, 5, 8], sound: true };
+const requestedLanguage = new URLSearchParams(window.location.search).get("edcloud_lang");
+const initialLanguage = requestedLanguage === "bm" ? "ms" : ["ms", "zh", "en"].includes(requestedLanguage) ? requestedLanguage : "ms";
+const state = { lang: initialLanguage, grade: 4, mode: "build", activity: "pictograph", tool: null, teacherData: [4, 7, 5, 8], sound: true };
 const els = {
   grade: document.querySelector("#gradeSelect"), activity: document.querySelector("#activitySelect"), sideTitle: document.querySelector("#sideTitle"),
   scope: document.querySelector("#scopeNote"), tip: document.querySelector("#tipBox span:last-child"), title: document.querySelector("#activityTitle"), badge: document.querySelector("#gradeBadge"),
